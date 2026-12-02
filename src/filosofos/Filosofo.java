@@ -6,8 +6,8 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * Representa a cada filósofo de la mesa como un hilo independiente.
  * Implemento Runnable siguiendo los requisitos del ejercicio para separar
- * la lógica de la tarea de la gestión del hilo (Thread).
- */
+ * la lógica de la tarea de la gestión del hilo.
+ **/
 public class Filosofo implements Runnable {
 
     private final int id;
@@ -24,7 +24,7 @@ public class Filosofo implements Runnable {
     /**
      * Recibo los semáforos compartidos desde la clase Principal para coordinar
      * el acceso a los palillos (tenedores) y a la mesa.
-     */
+     **/
     public Filosofo(int id,
                     int idPalilloIzq,
                     int idPalilloDer,
@@ -51,15 +51,15 @@ public class Filosofo implements Runnable {
             }
             imprimir("ha terminado todas sus rondas (" + getComidasRealizadas() + " comidas) y se levanta de la mesa.");
         } catch (InterruptedException e) {
-            // Restauro el estado de interrupción del hilo por buena práctica en concurrencia
+            // Restauro el estado de interrupción del hilo
             Thread.currentThread().interrupt();
             imprimir("ha sido interrumpido y abandona la mesa.");
         }
     }
 
-    /**
-     * Simulo el tiempo que pasa el filósofo pensando antes de tener hambre.
-     */
+
+    // Simulo el tiempo que pasa el filósofo pensando antes de tener hambre.
+
     private void pensar() throws InterruptedException {
         imprimir("está pensando.");
         Thread.sleep(ThreadLocalRandom.current().nextInt(300, 800));
@@ -68,7 +68,6 @@ public class Filosofo implements Runnable {
     /**
      * Gestiono el paso a estado hambriento, la adquisición segura de los recursos
      * y el tiempo de comida.
-     * <p>
      * Estrategia que aplico para evitar errores de concurrencia:
      * 1. Interbloqueo: pido permiso primero al semáforo 'camarero' (N - 1 permisos).
      * Al limitar a 4 filósofos simultáneos intentando coger 5 palillos, rompo la espera circular.
@@ -78,7 +77,7 @@ public class Filosofo implements Runnable {
      * respetando el orden de llegada (FIFO).
      * 4. Liberación segura: coloco cada release() en su propio bloque finally justo después
      * de su acquire() correspondiente, garantizando que ningún permiso se pierda ante una excepción.
-     */
+     **/
     private void comer() throws InterruptedException {
         imprimir("está hambriento (esperando palillos " + idPalilloIzq + " y " + idPalilloDer + ").");
 
@@ -109,9 +108,9 @@ public class Filosofo implements Runnable {
         }
     }
 
-    /**
-     * Protejo el acceso al contador interno para evitar problemas de visibilidad de memoria entre hilos.
-     */
+
+    // Protejo el acceso al contador interno para evitar problemas de visibilidad de memoria entre hilos.
+
     private synchronized void registrarComida() {
         comidasRealizadas++;
     }
@@ -124,9 +123,7 @@ public class Filosofo implements Runnable {
         return id;
     }
 
-    /**
-     * Sincronizo la salida estándar para que las trazas de distintos hilos no se mezclen por consola.
-     */
+    // Sincronizo la salida estándar para que las trazas de distintos hilos no se mezclen por consola.
     private void imprimir(String mensaje) {
         synchronized (System.out) {
             System.out.println("Filósofo " + id + " " + mensaje);

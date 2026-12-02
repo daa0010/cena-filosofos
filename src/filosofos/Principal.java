@@ -5,7 +5,7 @@ import java.util.concurrent.Semaphore;
 /**
  * Clase principal que configura la mesa circular, inicializa los semáforos
  * y lanza los hilos correspondientes a los cinco filósofos.
- */
+ **/
 public class Principal {
 
     private static final int NUM_FILOSOFOS = 5;
@@ -19,10 +19,9 @@ public class Principal {
             palillos[i] = new Semaphore(1, true);
         }
 
-        // Creo el semáforo 'camarero' con N - 1 permisos (4 permisos para 5 filósofos) y modo justo (true).
-        // Esta es mi estrategia principal contra el interbloqueo (deadlock):
-        // al permitir como máximo a 4 filósofos intentar coger palillos a la vez, garantizo que
-        // al menos uno siempre tendrá los dos palillos libres, evitando la espera circular.
+        // Creo el semáforo camarero con N - 1 permisos (4 permisos para 5 filósofos) y modo justo (true).
+        // Esta es mi estrategia principal contra el interbloqueo, al permitir como máximo a 4 filósofos intentar coger
+        // palillos a la vez, garantizo que al menos uno siempre tendrá los dos palillos libres, evitando la espera circular.
         Semaphore camarero = new Semaphore(NUM_FILOSOFOS - 1, true);
 
         Filosofo[] filosofos = new Filosofo[NUM_FILOSOFOS];
@@ -74,7 +73,7 @@ public class Principal {
      * Muestro un resumen final para comprobar de forma objetiva que:
      * 1. Todos los filósofos han comido las rondas esperadas (sin inanición).
      * 2. Ningún palillo ni permiso del camarero ha quedado bloqueado (liberación correcta en finally).
-     */
+     **/
     private static void mostrarResumenFinal(Filosofo[] filosofos, Semaphore[] palillos, Semaphore camarero) {
         System.out.println("------------------------------------------");
         System.out.println("=== RESUMEN FINAL DE COMPROBACIÓN ===");
